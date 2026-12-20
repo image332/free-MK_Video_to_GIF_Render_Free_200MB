@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: mk-video-to-gif-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    healthCheckPath: /health
+    envVars:
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: ADMIN_IDS
+        value: ""
+      - key: DB_PATH
+        value: /tmp/mk-video-to-gif-bot.db
+      - key: MAX_INPUT_MB
+        value: "200"
+      - key: DEFAULT_FPS
+        value: "8"
+      - key: DEFAULT_WIDTH
+        value: "320"
+      - key: MAX_DURATION
+        value: "10"
+      - key: MAX_CONCURRENT
+        value: "1"
